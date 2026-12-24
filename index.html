@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF14 クラフト支援ツール（非公式）</title>
+<meta name="description" content="FF14のクラフトや潜水艦を助ける非公式ツール集。FC工房の素材計算、製作装備のプランナー、クラフターマクロの自動作成、潜水艦のルート計算を公開しています。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FF14 クラフト支援ツール（非公式）">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://ff14-craft.com/">
+<meta property="og:title" content="FF14 クラフト支援ツール（非公式）">
+<meta property="og:description" content="FC工房の素材計算、製作装備のプランナー、クラフターマクロの自動作成、潜水艦のルート計算。FF14のクラフトや潜水艦を助ける非公式ツール集です。">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://ff14-craft.com/">
+<style>
+:root{--bg:#eef1f7;--card:#fff;--line:#d9dfeb;--text:#1d2433;--muted:#667089;--accent:#2f3f8f;--shadow:0 1px 3px rgba(20,30,60,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#141821;--card:#1d2230;--line:#323a4e;--text:#e6e9f2;--muted:#98a0b5;--accent:#8fa2ff;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:40px 20px 24px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 28px}
+.tools{display:grid;gap:16px}
+a.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+a.tool:hover,a.tool:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+a.tool h2{font-size:1.15rem;margin:0 0 6px;color:var(--accent)}
+a.tool p{margin:0;color:var(--muted);font-size:.95rem}
+footer{max-width:760px;margin:0 auto;padding:16px 20px 40px;color:var(--muted);font-size:.8rem}
+footer a{color:inherit}
+a.tool img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:8px;border:1px solid var(--line);margin:0 0 14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>FF14 クラフト支援ツール</h1>
+  <p class="lead">ファイナルファンタジーXIVのクラフトや潜水艦を助ける、非公式のファンメイドツールです。</p>
+  <div class="tools">
+    <a class="tool" href="/craft-list/">
+      <img src="/craft-list/ogp.png" alt="" width="1200" height="630" loading="lazy">
+      <h2>エオルゼア工房 素材計算リスト</h2>
+      <p>FC工房（潜水艦・飛空艇・ハウス外装・エーテリアルホイール）や任意のクラフトアイテムに必要な素材を計算し、製作の進捗と所持数を管理できます。</p>
+    </a>
+    <a class="tool" href="/craft-planner/">
+      <img src="/craft-planner/ogp.png" alt="" width="1200" height="630" loading="lazy">
+      <h2>エオルゼア装備クラフトプランナー</h2>
+      <p>ジョブとレベルを選ぶと、作れる装備一式と、そろえるのに必要な素材をまとめて計算します。</p>
+    </a>
+    <a class="tool" href="/craft-macro-manufacturer/">
+      <img src="/craft-macro-manufacturer/ogp.png" alt="" width="1200" height="630" loading="lazy">
+      <h2>クラフターマクロメーカー</h2>
+      <p>作りたいアイテムと自分のステータスを入れると、完成できるスキル回しを自動で組み、ゲームにそのまま貼れるマクロ文を出力します。</p>
+    </a>
+    <a class="tool" href="/submarine-route/">
+      <img src="/submarine-route/ogp.png" alt="" width="1200" height="630" loading="lazy">
+      <h2>潜水艦ルートプランナー</h2>
+      <p>潜水艦のランク・パーツと解放した海域を入れると、目的に合う航路と、替えると速くなるパーツの組み合わせを計算します。</p>
+    </a>
+  </div>
+</main>
+<footer>
+  本サイトは非公式のファンメイドツールです。株式会社スクウェア・エニックスとは関係ありません。<br>
+  記載されている会社名・製品名・システム名などは、各社の商標または登録商標です。<br>
+  © SQUARE ENIX ／ ゲームデータ提供：<a href="https://v2.xivapi.com/" target="_blank" rel="noopener">XIVAPI</a><br>
+  © 2026 Tiger_Whitemoon
+</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check files
+        run: |
+          # サイトマップがXMLとして正しいかを確認（壊れたまま公開しない）
+          python3 -c "import xml.dom.minidom; xml.dom.minidom.parse('sitemap.xml')"
+          # トップページのリンク先とサイトマップのURLがそろっているかを確認
+          python3 - <<'PY'
+          import re
+          links = set(re.findall(r'<a class="tool" href="/([^"]+)/">', open("index.html", encoding="utf-8").read()))
+          urls = set(re.findall(r"<loc>https://ff14-craft\.com/([^<]+)/</loc>", open("sitemap.xml", encoding="utf-8").read()))
+          missing_in_sitemap = links - urls
+          missing_in_top = urls - links
+          for x in sorted(missing_in_sitemap):
+              print(f"::warning::sitemap.xml に /{x}/ がありません")
+          for x in sorted(missing_in_top):
+              print(f"::warning::index.html に /{x}/ のカードがありません")
+          print("トップページのツール:", ", ".join(sorted(links)))
+          PY
+
+      - name: Set up SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS || secrets.DEPLOY_KNOWN_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          HOST=$(printf '%s' "$DEPLOY_HOST" | tr -d '[:space:]')
+          echo "DEPLOY_HOST_CLEAN=$HOST" >> "$GITHUB_ENV"
+          KEY=$(printf '%s' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' | grep -o 'ssh-ed25519 [A-Za-z0-9+/=]*' | head -n1)
+          if [ -z "$KEY" ]; then
+            echo "::error::DEPLOY_KNOWN_HOSTS に ssh-ed25519 の鍵が見つかりません"
+            exit 1
+          fi
+          echo "$HOST $KEY" > ~/.ssh/known_hosts
+          echo "登録した指紋:     $(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')"
+          echo "サーバーの指紋:   $(ssh-keygen -lf <(ssh-keyscan -t ed25519 "$HOST" 2>/dev/null) | awk '{print $2}')"
+
+      - name: Upload files
+        run: |
+          # サイトの一番上（/var/www/）に、トップページ用のファイルだけを送る。
+          # 各ツールのフォルダ（/var/www/craft-list/ など）を消さないよう、--delete は付けない。
+          FILES="index.html sitemap.xml robots.txt"
+          [ -d assets ] && FILES="$FILES assets"
+          rsync -rltvz \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            $FILES "deploy@${DEPLOY_HOST_CLEAN}:/var/www/"
